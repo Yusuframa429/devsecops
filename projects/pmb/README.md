@@ -31,6 +31,8 @@ Pengujian pada 16 Desember 2026 memakai Docker 29.9.3 dan Ubuntu WSL. Tiga unit 
 | Kerahasiaan log | Skrip verifikasi lulus pada indikator yang diperiksa |
 | Outage backend log | Transaksi ketika database log berhenti tetap `VERIFIED`. Setelah database pulih, kronologi transaksi ditemukan dan jumlah log naik dari 234 menjadi 245. |
 
-Untuk mengulang skenario outage dan menyimpan hasil SQL serta metrik buffering, jalankan `bash scripts/run-practicum.sh`. Uji ini mencakup outage singkat dan satu transaksi backlog. Tangkapan layar praktikum masih perlu dilengkapi.
+Untuk mengulang skenario outage dan menyimpan hasil SQL serta metrik buffering, jalankan `bash scripts/run-practicum.sh`. Uji ini mencakup outage singkat dan satu transaksi backlog.
+
+![Portal PMB menampilkan formulir login untuk akun sintetis](assets/screenshots/01-portal-pmb.png)
 
 [Keluaran skenario](evidence/2026-12-16/results.txt) · [Unit test](evidence/2026-12-16/unit-tests.txt) · [Pemeriksaan log](evidence/2026-12-16/secret-check.txt)

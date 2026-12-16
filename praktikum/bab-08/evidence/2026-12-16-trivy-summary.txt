@@ -1,0 +1,13 @@
+Trivy: Version: 0.74.0
+Vulnerability DB:
+  Version: 2
+  UpdatedAt: 2026-12-16 07:07:06.149302015 +0000 UTC
+  NextUpdate: 2026-12-17 07:07:06.149301584 +0000 UTC
+  DownloadedAt: 2026-12-16 08:49:09.224458068 +0000 UTC
+Check Bundle:
+  Digest: sha256:b591e9190cff4aa4e385b1a25bccfd9ecf178d3c77fd194e1410b7ce7e1df058
+  DownloadedAt: 2026-12-16 08:49:10.729830079 +0000 UTC
+Image: sha256:0a27477a90e2c8432b163a34d1a36afe12cbb609b5ef0e896be35770bf0e8027
+Temuan HIGH/CRITICAL yang memiliki perbaikan: 0
+Security gate: PASS
+SBOM SHA-256: daeb875429fec47d4aaf5a1b7f1fd1bce0d826ad24262afe46a36c74ba27ec5a

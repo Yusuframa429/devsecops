@@ -1,0 +1,3 @@
+Push dan pull registry lokal dengan autentikasi dan sertifikat lab berhasil.
+SHA-256 konfigurasi cocok: d85ebc22b473ac13ba66d8522be3db9ee1f248caca7a8d62d98ceaafb38feca7
+Jumlah layer filesystem yang cocok: 8

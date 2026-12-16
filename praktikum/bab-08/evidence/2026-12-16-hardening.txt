@@ -1,0 +1,14 @@
+[PASS] Proses aplikasi berjalan sebagai UID 10001.
+[PASS] Penulisan ke filesystem root ditolak karena rootfs read-only.
+[PASS] tmpfs /tmp dapat digunakan aplikasi.
+[PASS] Seluruh Linux capability efektif telah dihapus.
+[PASS] NoNewPrivs aktif.
+[PASS] Profil seccomp aktif (mode filter).
+[PASS] Secret dapat dibaca UID aplikasi.
+[PASS] Secret tidak diekspos sebagai APP_SECRET.
+[PASS] Docker socket tidak tersedia di container aplikasi.
+[PASS] Limit memory, swap, CPU, PID, dan read-only rootfs aktif.
+[PASS] Health endpoint aplikasi merespons sukses.
+[PASS] Registry menolak akses anonim dengan HTTP 401.
+[PASS] Klien tanpa CA lab menolak sertifikat registry.
+[PASS] Total kontrol terverifikasi: 13

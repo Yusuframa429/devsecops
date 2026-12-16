@@ -1,0 +1,85 @@
+name: bab6ex
+
+services:
+  fluent-bit-ex:
+    image: fluent/fluent-bit:4.2.8
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB}
+      FLUENTBIT_DB_USER: ${FLUENTBIT_DB_USER}
+      FLUENTBIT_DB_PASSWORD: ${FLUENTBIT_DB_PASSWORD}
+    volumes:
+      - ./fluent-bit/fluent-bit.conf:/fluent-bit/etc/fluent-bit.conf:ro
+      - ./fluent-bit/parsers.conf:/fluent-bit/etc/parsers.conf:ro
+      - ./fluent-bit/redact.lua:/fluent-bit/etc/redact.lua:ro
+      - flb-storage-ex:/var/log/flb-storage
+    ports:
+      - "127.0.0.1:24225:24224"
+      - "127.0.0.1:2021:2020"
+    networks:
+      - logging-net
+    restart: unless-stopped
+
+  gen-auth:
+    image: alpine:3.20
+    environment:
+      SERVICE: auth
+      SEVERITY: INFO
+      EVENT: login_test
+      RUN_ID: ${RUN_ID}
+    volumes:
+      - ./generators:/gen:ro
+    command: ["/bin/sh", "/gen/gen.sh"]
+    logging:
+      driver: fluentd
+      options:
+        fluentd-address: "127.0.0.1:24225"
+        fluentd-async: "true"
+        tag: "docker.{{.Name}}"
+    depends_on:
+      - fluent-bit-ex
+
+  gen-api:
+    image: alpine:3.20
+    environment:
+      SERVICE: api
+      SEVERITY: WARN
+      EVENT: latency_test
+      RUN_ID: ${RUN_ID}
+    volumes:
+      - ./generators:/gen:ro
+    command: ["/bin/sh", "/gen/gen.sh"]
+    logging:
+      driver: fluentd
+      options:
+        fluentd-address: "127.0.0.1:24225"
+        fluentd-async: "true"
+        tag: "docker.{{.Name}}"
+    depends_on:
+      - fluent-bit-ex
+
+  gen-worker:
+    image: alpine:3.20
+    environment:
+      SERVICE: worker
+      SEVERITY: ERROR
+      EVENT: retry_test
+      RUN_ID: ${RUN_ID}
+    volumes:
+      - ./generators:/gen:ro
+    command: ["/bin/sh", "/gen/gen.sh"]
+    logging:
+      driver: fluentd
+      options:
+        fluentd-address: "127.0.0.1:24225"
+        fluentd-async: "true"
+        tag: "docker.{{.Name}}"
+    depends_on:
+      - fluent-bit-ex
+
+volumes:
+  flb-storage-ex:
+
+networks:
+  logging-net:
+    external: true
+    name: bab-6_logging-net

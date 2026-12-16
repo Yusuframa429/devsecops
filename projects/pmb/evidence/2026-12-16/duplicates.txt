@@ -1,0 +1,4 @@
+ exact_duplicate_groups
+------------------------
+                      1
+(1 row)

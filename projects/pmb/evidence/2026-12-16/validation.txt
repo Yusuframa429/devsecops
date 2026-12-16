@@ -1,0 +1,12 @@
+Can't list 'tests'
+[PASS] YAML Compose dapat diparse dan enam service ditemukan
+test_invalid_request_id_is_replaced (test_common.CommonTests.test_invalid_request_id_is_replaced) ... ok
+test_sensitive_fields_are_redacted (test_common.CommonTests.test_sensitive_fields_are_redacted) ... ok
+test_valid_request_id_is_preserved (test_common.CommonTests.test_valid_request_id_is_preserved) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.002s
+
+OK
+[PASS] docker compose config
+[PASS] Validasi statis selesai.

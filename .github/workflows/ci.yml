@@ -1,0 +1,63 @@
+name: Practicum CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  validate-and-build:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - directory: praktikum/bab-06
+            build: false
+          - directory: praktikum/bab-07
+            build: false
+          - directory: praktikum/bab-08
+            build: true
+          - directory: praktikum/bab-09
+            build: true
+          - directory: projects/pmb
+            build: true
+    defaults:
+      run:
+        working-directory: ${{ matrix.directory }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate configuration
+        run: docker compose --env-file .env.example config --quiet
+      - name: Check Bash syntax
+        run: |
+          set -e
+          while IFS= read -r -d '' script; do
+            bash -n "$script"
+          done < <(find . -type f -name '*.sh' -print0)
+      - name: Build images
+        if: matrix.build
+        run: docker compose --env-file .env.example build
+      - name: Check hardened application imports
+        if: matrix.directory == 'praktikum/bab-08'
+        run: |
+          docker run --rm -i --entrypoint python pens-web:1.0 - <<'PY'
+          from pathlib import Path
+          from tempfile import TemporaryDirectory
+          import app
+
+          client = app.app.test_client()
+          assert client.get("/health").status_code == 503
+          with TemporaryDirectory() as directory:
+              app.SECRET_PATH = Path(directory) / "app_secret"
+              app.SECRET_PATH.write_text("synthetic-health-check".ljust(32, "-"))
+              assert client.get("/health").status_code == 200
+          PY
+      - name: Check IAM application imports
+        if: matrix.directory == 'praktikum/bab-09'
+        run: docker run --rm --entrypoint python devsecops-bab09-flask:1.0 -c 'from authlib.integrations.flask_client import OAuth; import requests'
+      - name: Run PMB unit tests
+        if: matrix.directory == 'projects/pmb'
+        run: python3 -m unittest discover -s app/tests -v

@@ -1,0 +1,9 @@
+PASS mahasiswa1: login membawa challenge PKCE S256
+PASS mahasiswa1 /viewer: HTTP 200
+PASS mahasiswa1 /admin: HTTP 403
+PASS mahasiswa1: sesi aplikasi dibersihkan saat logout
+PASS adminlab: login membawa challenge PKCE S256
+PASS adminlab /viewer: HTTP 200
+PASS adminlab /admin: HTTP 200
+PASS adminlab: sesi aplikasi dibersihkan saat logout
+PASS discovery realm tersedia kembali setelah restart Keycloak.

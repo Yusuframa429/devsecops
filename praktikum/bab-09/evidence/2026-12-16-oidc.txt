@@ -1,0 +1,7 @@
+Discovery issuer: http://keycloak.localhost:8080/realms/devsecops-lab
+PKCE S256 tersedia
+Viewer tanpa sesi: HTTP 302
+Status layanan:
+app running healthy
+db running healthy
+keycloak running

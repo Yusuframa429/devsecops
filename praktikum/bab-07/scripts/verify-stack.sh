@@ -23,14 +23,29 @@ wait_http() {
 wait_http "Prometheus" "http://127.0.0.1:9090/-/ready"
 wait_http "Grafana" "http://127.0.0.1:3000/api/health"
 
-targets="$(curl -fsS http://127.0.0.1:9090/api/v1/targets)"
-up_count="$(grep -o '"health":"up"' <<<"$targets" | wc -l | tr -d ' ' || true)"
-down_count="$(grep -o '"health":"down"' <<<"$targets" | wc -l | tr -d ' ' || true)"
+if python3 -c 'import json' >/dev/null 2>&1; then
+    python=(python3)
+else
+    python=(py -3)
+fi
 
-if (( up_count >= 3 && down_count == 0 )); then
+for attempt in {1..15}; do
+    targets="$(curl -fsS http://127.0.0.1:9090/api/v1/targets)"
+    read -r up_count target_count < <("${python[@]}" -c '
+import json, sys
+targets = json.load(sys.stdin)["data"]["activeTargets"]
+print(sum(target["health"] == "up" for target in targets), len(targets))
+' <<<"$targets" | tr -d '\r')
+    if (( up_count >= 3 && up_count == target_count )); then
+        break
+    fi
+    if (( attempt < 15 )); then sleep 3; fi
+done
+
+if (( up_count >= 3 && up_count == target_count )); then
     echo "[PASS] Sedikitnya tiga target berstatus up."
 else
-    echo "[FAIL] Target up=$up_count, down=$down_count." >&2
+    echo "[FAIL] Target up=$up_count dari $target_count target aktif." >&2
     exit 1
 fi
 
@@ -46,10 +61,14 @@ for expression in \
             http://127.0.0.1:9090/api/v1/query
     )"
 
-    if [[ "$response" == *'"status":"success"'* ]]; then
-        echo "[PASS] PromQL valid: $expression"
+    if "${python[@]}" -c '
+import json, sys
+response = json.load(sys.stdin)
+sys.exit(not (response["status"] == "success" and response["data"]["result"]))
+' <<<"$response"; then
+        echo "[PASS] PromQL mengembalikan data: $expression"
     else
-        echo "[FAIL] PromQL gagal: $expression" >&2
+        echo "[FAIL] PromQL gagal atau belum mengembalikan data: $expression" >&2
         exit 1
     fi
 done

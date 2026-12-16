@@ -60,6 +60,7 @@ services:
 
   cadvisor:
     image: ghcr.io/google/cadvisor:v0.60.5
+    cgroup: host
     privileged: true
     volumes:
       - /:/rootfs:ro

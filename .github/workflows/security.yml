@@ -1,0 +1,35 @@
+name: Security checks
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  security:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Scan secrets in practicum and CI files
+        run: |
+          for path in .github praktikum projects scripts tugas; do
+            [ -d "$path" ] || continue
+            docker run --rm -v "$PWD:/repo:ro" ghcr.io/gitleaks/gitleaks:v8.30.1 \
+              dir "/repo/$path" --redact=100 --no-banner
+          done
+      - name: Scan lab dependencies and configuration
+        run: |
+          for path in praktikum projects; do
+            docker run --rm -v "$PWD:/repo:ro" aquasec/trivy:0.74.0 \
+              fs --scanners vuln,misconfig --severity HIGH,CRITICAL "/repo/$path"
+          done
+      - name: Build hardened application image
+        run: docker build -f praktikum/bab-08/app/Dockerfile -t pens-web:ci praktikum/bab-08
+      - name: Enforce the image vulnerability gate
+        run: |
+          docker save --output "$RUNNER_TEMP/pens-web.tar" pens-web:ci
+          docker run --rm -v "$RUNNER_TEMP:/scan:ro" aquasec/trivy:0.74.0 \
+            image --input /scan/pens-web.tar --scanners vuln --ignore-unfixed \
+            --severity HIGH,CRITICAL --exit-code 1

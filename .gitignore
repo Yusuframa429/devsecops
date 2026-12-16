@@ -1,0 +1,16 @@
+.env
+.env.*
+!.env.example
+!.env.*.example
+*.key
+*.p12
+*.pfx
+*.pem
+*.dump
+*.dump.gz
+*.docx
+__pycache__/
+*.py[cod]
+.venv/
+node_modules/
+.pytest_cache/

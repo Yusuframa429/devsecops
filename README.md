@@ -3,6 +3,10 @@
 Program Studi D4 Teknik Informatika — Politeknik Elektronika Negeri Surabaya (PENS).
 Materi praktikum bersumber dari buku ajar **"Buku Tutorial DevSecOps Praktis Berbasis Docker" (Bab 1–17)**, dipecah menjadi satu berkas Markdown per bab. Isi tiap bab identik dengan naskah asli; berkas ini hanya memisahkan per bab dan menautkannya.
 
+## Laporan Praktikum
+
+Lihat [indeks praktikum](praktikum/README.md) untuk materi rujukan dan laporan pengumpulan.
+
 ## Identitas Mata Kuliah
 
 | Butir | Nilai |

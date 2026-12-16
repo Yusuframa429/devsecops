@@ -1,5 +1,18 @@
 # Indeks Praktikum DevSecOps
 
+## Laporan
+
+- [Tugas 1 Infrastruktur Virtualisasi Proxmox](../tugas/tugas-01/README.md)
+- [Bab 1 Fondasi DevSecOps](bab-01/README.md)
+- [Bab 2 Instalasi Docker dan Image Web Statis](bab-02/README.md)
+- [Bab 3 Jaringan dan Penyimpanan Compose](bab-03/README.md)
+- [Bab 4 Reverse Proxy dan Terminasi TLS](bab-04/README.md)
+- [Bab 5 PostgreSQL, Backup, dan Restore](bab-05/README.md)
+- [Bab 6 Centralized Logging](bab-06/README.md)
+- [Bab 7 Monitoring Resource](bab-07/README.md)
+
+## Materi dosen
+
 | Bab | Materi dosen |
 | --- | --- |
 | 1 | [Fondasi DevSecOps](../bab-01.md) |

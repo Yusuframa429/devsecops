@@ -7,6 +7,8 @@ Materi praktikum bersumber dari buku ajar **"Buku Tutorial DevSecOps Praktis Ber
 
 Lihat [indeks praktikum](praktikum/README.md) untuk materi rujukan dan laporan pengumpulan.
 
+Workflow [Documentation](.github/workflows/documentation.yml) memeriksa tautan relatif dan referensi bukti. [Practicum CI](.github/workflows/ci.yml) memvalidasi Compose dan Bash, membangun image, serta menjalankan smoke test dan unit test. [Security checks](.github/workflows/security.yml) menjalankan Gitleaks dan Trivy. Ringkasan eksekusi tersedia di [GitHub Actions](https://github.com/Yusuframa429/devsecops/actions).
+
 ## Identitas Mata Kuliah
 
 | Butir | Nilai |

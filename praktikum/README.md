@@ -10,6 +10,9 @@
 - [Bab 5 PostgreSQL, Backup, dan Restore](bab-05/README.md)
 - [Bab 6 Centralized Logging](bab-06/README.md)
 - [Bab 7 Monitoring Resource](bab-07/README.md)
+- [Bab 8 Hardening Container dan Private Registry](bab-08/README.md)
+- [Bab 9 IAM dengan Keycloak](bab-09/README.md)
+- [Studi kasus PMB Centralized Logging](../projects/pmb/README.md)
 
 ## Materi dosen
 

@@ -8,4 +8,6 @@ Siapkan `.env` dari contoh dengan nilai lokal. Periksa konfigurasi sebelum memul
 docker compose --env-file .env.example config --quiet
 ```
 
-Perintah tersebut memvalidasi konfigurasi Compose. Hasil runtime untuk aliran log, perintah SQL, redaksi, dan buffering masih perlu direkam.
+Perintah tersebut memvalidasi konfigurasi Compose. Pada pengujian runtime 16 Desember 2026, PostgreSQL dihentikan dan generator berjalan selama 25 detik. Sesudah pemulihan, query PostgreSQL menunjukkan jumlah record naik dari 117 ke 184. [Keluaran uji buffering](evidence/2026-12-16-buffering.txt)
+
+Uji ini menunjukkan record baru tersimpan setelah database pulih. Hitungan agregat mencakup log setelah layanan kembali aktif. Pengujian tersebut belum mengukur duplikasi maupun membuktikan bahwa setiap event dalam rentang outage diterima.

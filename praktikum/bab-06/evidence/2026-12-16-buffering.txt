@@ -1,0 +1,4 @@
+[INFO] Jumlah awal: 117
+[INFO] PostgreSQL berhenti; generator berjalan selama 25 detik.
+[PASS] Jumlah sesudah pemulihan: 184
+[INFO] Kenaikan record: 67

@@ -93,5 +93,5 @@ volumes:
 
 networks:
   monitoring-net:
-    name: bab7-monitoring-net
+    name: devsecops-bab7-monitoring-net
     driver: bridge

@@ -16,4 +16,17 @@ Setelah pemindahan disk Docker pada 16 Desember 2026, cAdvisor sempat gagal mene
 
 ![Ketiga target Prometheus berstatus UP pada stack lokal](assets/screenshots/01-prometheus-targets.png)
 
-Pemeriksaan ini mencakup kesehatan Grafana dan data Prometheus. Integrasi datasource PostgreSQL dan panel Grafana belum diperiksa sampai tingkat tampilan.
+## Integrasi PostgreSQL Bab 6 dan dashboard Grafana
+
+Pastikan database Bab 6 dan stack Bab 7 berjalan. Skrip berikut menghubungkan database ke jaringan monitoring dan memberi role Grafana hak baca pada skema `logs`.
+
+```bash
+bash scripts/connect-bab6.sh
+python3 scripts/verify-grafana.py
+```
+
+Verifier menguji konfigurasi dashboard dan kesehatan datasource melalui API Grafana, lalu menjalankan query agregat PostgreSQL dengan role dashboard. Hasil pengujian lokal menunjukkan lima panel berhasil dimuat, kedua datasource sehat, dan role `grafana_reader` membaca 207 record log dengan hak SELECT serta tanpa hak INSERT.
+
+[Bukti verifikasi datasource](evidence/grafana-datasource.txt)
+
+![Dashboard Grafana lokal menampilkan tiga target sehat dan metrik CPU serta memori](assets/screenshots/02-grafana-dashboard.png)

@@ -1,0 +1,5 @@
+PASS: Dashboard memuat 5 panel.
+PASS: Datasource prometheus-bab7 sehat.
+PASS: Datasource postgres-logs-bab6 sehat.
+PASS: Role grafana_reader membaca 207 record log.
+PASS: Hak SELECT tersedia dan hak INSERT tidak tersedia.
